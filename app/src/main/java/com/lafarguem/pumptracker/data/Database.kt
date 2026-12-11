@@ -21,12 +21,8 @@ data class Entry(
     val timestamp: Long,
 )
 
-data class ExerciseTotal(
+data class ExerciseDayTotal(
     @ColumnInfo(name = "exercise") val exercise: Exercise,
-    @ColumnInfo(name = "total") val total: Int,
-)
-
-data class DayTotal(
     @ColumnInfo(name = "day") val day: Long,
     @ColumnInfo(name = "total") val total: Int,
 )
@@ -42,14 +38,14 @@ interface EntryDao {
     @Query("SELECT * FROM entries WHERE day = :day ORDER BY timestamp DESC, id DESC")
     fun observeDay(day: Long): Flow<List<Entry>>
 
-    @Query("SELECT exercise, SUM(amount) AS total FROM entries WHERE day = :day GROUP BY exercise")
-    fun observeTotals(day: Long): Flow<List<ExerciseTotal>>
+    @Query(
+        "SELECT exercise, day, SUM(amount) AS total FROM entries " +
+            "WHERE day BETWEEN :from AND :to GROUP BY exercise, day"
+    )
+    fun observeRange(from: Long, to: Long): Flow<List<ExerciseDayTotal>>
 
-    @Query("SELECT exercise, SUM(amount) AS total FROM entries WHERE day = :day GROUP BY exercise")
-    suspend fun totals(day: Long): List<ExerciseTotal>
-
-    @Query("SELECT day, SUM(amount) AS total FROM entries WHERE exercise = :exercise GROUP BY day")
-    fun observeDailyTotals(exercise: Exercise): Flow<List<DayTotal>>
+    @Query("SELECT exercise, day, SUM(amount) AS total FROM entries GROUP BY exercise, day")
+    fun observeAllDaily(): Flow<List<ExerciseDayTotal>>
 }
 
 @Database(entities = [Entry::class], version = 1, exportSchema = false)

@@ -74,9 +74,14 @@ fun PumpApp(vm: MainViewModel = viewModel()) {
         if (tab == 0) {
             val date by vm.today.collectAsStateWithLifecycle()
             val entries by vm.todayEntries.collectAsStateWithLifecycle()
+            val recent by vm.recent.collectAsStateWithLifecycle()
+            val presets by vm.presets.collectAsStateWithLifecycle()
             TodayScreen(
                 date = date,
                 entries = entries,
+                recent = recent,
+                presets = presets,
+                onSavePresets = vm::setPresets,
                 onAdd = ::add,
                 onDelete = vm::delete,
                 modifier = Modifier.padding(padding),
@@ -86,9 +91,9 @@ fun PumpApp(vm: MainViewModel = viewModel()) {
             val range by vm.statsRange.collectAsStateWithLifecycle()
             val stats by vm.stats.collectAsStateWithLifecycle()
             StatsScreen(
-                exercise = exercise,
+                selected = exercise,
                 range = range,
-                stats = stats,
+                ui = stats,
                 onExercise = { vm.statsExercise.value = it },
                 onRange = { vm.statsRange.value = it },
                 modifier = Modifier.padding(padding),

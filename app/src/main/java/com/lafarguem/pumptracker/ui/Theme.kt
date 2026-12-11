@@ -11,6 +11,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
+/** Trend colors, readable on both light and dark surfaces. */
+val TrendUp = Color(0xFF2E9E5B)
+val TrendDown = Color(0xFFD9534F)
+
 private val LightColors = lightColorScheme(
     primary = Color(0xFF1F6F5C),
     primaryContainer = Color(0xFFA8F2DA),
